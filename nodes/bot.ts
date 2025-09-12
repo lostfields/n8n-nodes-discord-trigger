@@ -755,7 +755,7 @@ export default function () {
 
 function prepareMessage(nodeParameters: any): any {
     // prepare embed messages, if they are set by the client
-    const embedFiles = [];
+    const embedFiles: AttachmentBuilder[] = [];
     let embed: EmbedBuilder | undefined;
     if (nodeParameters.embed) {
         embed = new EmbedBuilder();

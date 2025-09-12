@@ -5,6 +5,7 @@ import {
     type ITriggerResponse,
     type INodePropertyOptions,
     NodeOperationError,
+    NodeConnectionType,
 } from 'n8n-workflow';
 import { options } from './DiscordTrigger.node.options';
 import bot from '../bot';
@@ -34,7 +35,7 @@ export class DiscordTrigger implements INodeType {
         },
         icon: 'file:discord-logo.svg',
         inputs: [],
-        outputs: ['main'],
+        outputs: [NodeConnectionType.Main],
         credentials: [
             {
                 name: 'discordBotTriggerApi',
