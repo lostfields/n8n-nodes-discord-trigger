@@ -90,6 +90,8 @@ export class DiscordTrigger implements INodeType {
             console.log('Connected to IPC server');
 
             const parameters: any = {};
+            const selectedGuilds = this.getNodeParameter('guildIds', [])
+
             Object.keys(this.getNode().parameters).forEach((key) => {
                 parameters[key] = this.getNodeParameter(key, '') as any;
             });
@@ -100,6 +102,12 @@ export class DiscordTrigger implements INodeType {
                 credentials,
                 token: credentials.token,
                 nodeId: this.getNode().id, // Unique to each node
+            });
+
+            ipc.of.bot.emit('list:channels', {guildIds: selectedGuilds, token: credentials.token});
+
+            ipc.of.bot.on('list:channels', (data: { name: string; value: string }[]) => {
+                console.log("Received channels:", data);
             });
 
             ipc.of.bot.on('messageCreate', ({ message, author, guild, nodeId, messageReference, attachments, referenceAuthor }: any) => {
